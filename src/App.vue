@@ -1,5 +1,9 @@
-<script setup lang="ts"></script>
+<script setup lang="ts">
+  import { Card } from './components/ui/card';
+</script>
 
 <template>
-  <h1 class="text-red-500">Hello</h1>
+  <Card>
+    <h1 class="text-red-500">This works</h1>
+  </Card>
 </template>
