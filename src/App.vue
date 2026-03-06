@@ -1,9 +1,8 @@
 <script setup lang="ts">
-  import { Card } from './components/ui/card';
+import CharacterCard from "./components/CharacterCard.vue";
 </script>
 
 <template>
-  <Card>
-    <h1 class="text-red-500">This works</h1>
-  </Card>
+  <h1>this works</h1>
+  <CharacterCard />
 </template>
