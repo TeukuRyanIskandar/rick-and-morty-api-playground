@@ -1,8 +1,9 @@
-<script setup lang="ts">
-import CharacterCard from "./components/CharacterCard.vue";
-</script>
-
 <template>
-  <h1>this works</h1>
-  <CharacterCard />
+  <div class="min-h-dvh w-dvw flex items-center justify-center bg-gray-700">
+    <LayoutCard />
+  </div>
 </template>
+
+<script setup lang="ts">
+import LayoutCard from "./components/LayoutCard.vue";
+</script>
