@@ -5,6 +5,7 @@ import {
   getCharacterById,
 } from "../api/character";
 import { queryKeys } from "./queryKeys";
+import { computed, unref, type MaybeRef } from "vue";
 
 export const useCharacters = () =>
   useQuery({
@@ -12,11 +13,11 @@ export const useCharacters = () =>
     queryFn: getCharacters,
   });
 
-export const useCharactersPaginated = (page: number) =>
+export const useCharactersPaginated = (page: MaybeRef<number>) =>
   useQuery({
-    queryKey: queryKeys.characters.page(page),
-    queryFn: () => getCharactersPaginated(page),
-  });
+    queryKey: computed(() => ["characters", unref(page)]),
+    queryFn: () => getCharactersPaginated(unref(page)),
+  })
 
 export const useCharacter = (id: number | string) =>
   useQuery({
