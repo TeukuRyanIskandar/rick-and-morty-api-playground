@@ -3,8 +3,8 @@ interface CharacterLocation {
   url: string;
 }
 
-type CharacterStatus = "alive" | "dead" | "unknown";
-type CharacterGender = "male" | "female" | "genderless" | "unknown";
+export type CharacterStatus = "alive" | "dead" | "unknown";
+export type CharacterGender = "male" | "female" | "genderless" | "unknown";
 
 export interface Character {
   id: number;
