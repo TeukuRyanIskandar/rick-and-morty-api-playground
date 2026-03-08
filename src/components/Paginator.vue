@@ -4,7 +4,7 @@
       v-slot="{ page }"
       :items-per-page="1"
       :total="displayPagination.total"
-      :default-page="displayPagination.currentPage"
+      :page="props.page"
       @update:page="handlePageChange"
     >
       <PaginationContent
@@ -53,7 +53,7 @@ import {
   PaginationPrevious,
 } from "./ui/pagination";
 
-const props = defineProps<CharactersInfo>();
+const props = defineProps<CharactersInfo & { page: number }>();
 
 const emit = defineEmits<{
   (e: "page-change", page: number): void;

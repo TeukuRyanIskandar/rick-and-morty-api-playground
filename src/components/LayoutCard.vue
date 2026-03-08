@@ -20,6 +20,7 @@
     <Paginator
       v-if="data?.info"
       v-bind="data.info"
+      :page="query.page"
       @page-change="handlePageChange"
     />
   </div>
@@ -32,17 +33,19 @@ import CharacterCard from "./CharacterCard.vue";
 import Paginator from "./Paginator.vue";
 import SearchBar from "./SearchBar.vue";
 
-const page = ref(1);
-const search = ref("");
+const query = ref({
+  page: 1,
+  name: "",
+});
 
-const { data, status, error } = useCharactersPaginated(page, search);
+const { data, status, error } = useCharactersPaginated(query);
 
 const handlePageChange = (newPage: number) => {
-  page.value = newPage;
+  query.value.page = newPage;
 };
 
 const handleSearch = (value: string) => {
-  page.value = 1;
-  search.value = value;
+  query.value.page = 1;
+  query.value.name = value;
 };
 </script>
