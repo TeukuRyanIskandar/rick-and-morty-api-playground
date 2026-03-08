@@ -1,7 +1,5 @@
 <template>
-  <div
-    class="flex flex-col md:flex-row justify-center md:justify-end w-full gap-3 md:gap-4 items-center"
-  >
+  <div class="flex flex-row items-center gap-6">
     <InputGroup
       class="w-full md:max-w-md bg-[#0f172a]/80 backdrop-blur-md border border-green-400/30 rounded-xl overflow-hidden shadow-[0_0_18px_rgba(34,197,94,0.35)]"
     >

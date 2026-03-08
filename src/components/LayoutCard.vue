@@ -1,6 +1,10 @@
 <template>
   <div class="p-8 flex flex-col gap-8">
-    <SearchBar @search="handleSearch" />
+    <div
+      class="flex flex-col md:flex-row justify-center md:justify-end w-full gap-3 md:gap-4 items-center px-2"
+    >
+      <SearchBar @search="handleSearch" />
+    </div>
     <div
       class="grid gap-6 grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
     >
@@ -27,25 +31,39 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from "vue";
+import { computed } from "vue";
 import { useCharactersPaginated } from "../lib/api.utils";
 import CharacterCard from "./CharacterCard.vue";
 import Paginator from "./Paginator.vue";
 import SearchBar from "./SearchBar.vue";
+import { useRoute, useRouter } from "vue-router";
 
-const query = ref({
-  page: 1,
-  name: "",
-});
+const route = useRoute();
+const router = useRouter();
+
+const query = computed(() => ({
+  page: Number(route.query.page ?? 1),
+  name: (route.query.name as string) ?? "",
+}));
 
 const { data, status, error } = useCharactersPaginated(query);
 
 const handlePageChange = (newPage: number) => {
-  query.value.page = newPage;
+  router.replace({
+    query: {
+      ...route.query,
+      page: newPage,
+    },
+  });
 };
 
 const handleSearch = (value: string) => {
-  query.value.page = 1;
-  query.value.name = value;
+  router.replace({
+    query: {
+      ...route.query,
+      name: value,
+      page: 1,
+    },
+  });
 };
 </script>
