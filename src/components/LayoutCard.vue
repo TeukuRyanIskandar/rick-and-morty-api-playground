@@ -3,6 +3,7 @@
     <div
       class="flex flex-col md:flex-row justify-center md:justify-end w-full gap-3 md:gap-4 items-center px-2"
     >
+      <NetworkThrottler />
       <SearchBar @search="handleSearch" />
     </div>
     <div
@@ -36,6 +37,7 @@ import { useCharactersPaginated } from "../lib/api.utils";
 import CharacterCard from "./CharacterCard.vue";
 import Paginator from "./Paginator.vue";
 import SearchBar from "./SearchBar.vue";
+import NetworkThrottler from "./NetworkThrottler.vue";
 import { useRoute, useRouter } from "vue-router";
 
 const route = useRoute();
@@ -44,6 +46,7 @@ const router = useRouter();
 const query = computed(() => ({
   page: Number(route.query.page ?? 1),
   name: (route.query.name as string) ?? "",
+  network: (route.query.network as "green" | "yellow" | "red") ?? "green",
 }));
 
 const { data, status, error } = useCharactersPaginated(query);
