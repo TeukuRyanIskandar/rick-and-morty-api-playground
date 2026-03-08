@@ -1,5 +1,6 @@
 <template>
   <div class="p-8 flex flex-col gap-8">
+    <SearchBar @search="handleSearch" />
     <div
       class="grid gap-6 grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
     >
@@ -29,12 +30,19 @@ import { ref } from "vue";
 import { useCharactersPaginated } from "../lib/api.utils";
 import CharacterCard from "./CharacterCard.vue";
 import Paginator from "./Paginator.vue";
+import SearchBar from "./SearchBar.vue";
 
 const page = ref(1);
+const search = ref("");
 
-const { data, status, error } = useCharactersPaginated(page);
+const { data, status, error } = useCharactersPaginated(page, search);
 
 const handlePageChange = (newPage: number) => {
   page.value = newPage;
+};
+
+const handleSearch = (value: string) => {
+  page.value = 1;
+  search.value = value;
 };
 </script>

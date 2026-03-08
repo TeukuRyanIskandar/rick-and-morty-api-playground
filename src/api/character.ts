@@ -11,9 +11,18 @@ export const getCharacterById = async (id: number | string) => {
   return data;
 };
 
-export const getCharactersPaginated = async (page: number) => {
+export const getCharactersPaginated = async ({
+  page,
+  name,
+}: {
+  page: number;
+  name?: string;
+}) => {
   const { data } = await api.get(apiRoutes.characters, {
-    params: { page },
+    params: {
+      page,
+      name,
+    },
   });
 
   return data;

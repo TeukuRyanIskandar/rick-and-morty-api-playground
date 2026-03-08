@@ -13,11 +13,19 @@ export const useCharacters = () =>
     queryFn: getCharacters,
   });
 
-export const useCharactersPaginated = (page: MaybeRef<number>) =>
+export const useCharactersPaginated = (
+  page: MaybeRef<number>,
+  name: MaybeRef<string>,
+) =>
   useQuery({
-    queryKey: computed(() => ["characters", unref(page)]),
-    queryFn: () => getCharactersPaginated(unref(page)),
-  })
+    queryKey: computed(() => ["characters", unref(page), unref(name)]),
+    queryFn: () =>
+      getCharactersPaginated({
+        page: unref(page),
+        name: unref(name),
+      }),
+    placeholderData: (prev) => prev,
+  });
 
 export const useCharacter = (id: number | string) =>
   useQuery({
