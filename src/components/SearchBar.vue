@@ -29,18 +29,29 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from "vue";
+import { ref, watch } from "vue";
 import { Search } from "lucide-vue-next";
 import InputGroup from "./ui/input-group/InputGroup.vue";
 import InputGroupAddon from "./ui/input-group/InputGroupAddon.vue";
 import InputGroupInput from "./ui/input-group/InputGroupInput.vue";
 import Button from "./ui/button/Button.vue";
 
+const props = defineProps<{
+  initialValue?: string;
+}>();
+
 const emit = defineEmits<{
   (e: "search", value: string): void;
 }>();
 
-const search = ref("");
+const search = ref(props.initialValue ?? "");
+
+watch(
+  () => props.initialValue,
+  (newVal) => {
+    search.value = newVal ?? "";
+  },
+);
 
 const submitSearch = () => {
   emit("search", search.value);

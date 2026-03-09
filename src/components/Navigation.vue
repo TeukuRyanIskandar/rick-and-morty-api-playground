@@ -17,7 +17,14 @@
 
         <div class="hidden md:flex md:items-center md:space-x-4">
           <NetworkThrottler />
-          <SearchBar @search="$emit('search', $event)" />
+          <SearchBar
+            :initial-value="
+              (Array.isArray(route.query.name)
+                ? route.query.name[0]
+                : route.query.name) ?? ''
+            "
+            @search="$emit('search', $event)"
+          />
         </div>
 
         <div class="flex md:hidden">
@@ -45,7 +52,14 @@
 
       <div v-show="isMobileMenuOpen" class="md:hidden py-2 space-y-2">
         <NetworkThrottler />
-        <SearchBar @search="$emit('search', $event)" />
+        <SearchBar
+          :initial-value="
+            (Array.isArray(route.query.name)
+              ? route.query.name[0]
+              : route.query.name) ?? ''
+          "
+          @search="$emit('search', $event)"
+        />
       </div>
     </div>
   </nav>
@@ -53,6 +67,7 @@
 
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted } from "vue";
+import { useRoute } from "vue-router";
 import NetworkThrottler from "./NetworkThrottler.vue";
 import SearchBar from "./SearchBar.vue";
 
@@ -60,28 +75,19 @@ defineEmits<{
   search: [value: string];
 }>();
 
+const route = useRoute();
 const isMobileMenuOpen = ref(false);
-
 const isHidden = ref(false);
 let lastScroll = 0;
 
 const handleScroll = () => {
   const currentScroll = window.scrollY;
-  if (currentScroll > lastScroll && currentScroll > 100) {
-    isHidden.value = true;
-  } else {
-    isHidden.value = false;
-  }
+  isHidden.value = currentScroll > lastScroll && currentScroll > 100;
   lastScroll = currentScroll;
 };
 
-onMounted(() => {
-  window.addEventListener("scroll", handleScroll);
-});
-
-onUnmounted(() => {
-  window.removeEventListener("scroll", handleScroll);
-});
+onMounted(() => window.addEventListener("scroll", handleScroll));
+onUnmounted(() => window.removeEventListener("scroll", handleScroll));
 </script>
 
 <style scoped>
