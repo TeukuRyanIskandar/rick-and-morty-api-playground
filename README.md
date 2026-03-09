@@ -1,4 +1,4 @@
-# Sweetmag Assessment
+# Rick and Morty API Playground
 
 ## Overview
 
@@ -35,8 +35,8 @@ I spent about 8 hours on this.
 
 ### 1. Clone the Repository
 ```bash
-git clone https://github.com/yourusername/sweetmag-assessment.git
-cd sweetmag-assessment
+git clone https://github.com/yourusername/rick-and-morty-api-playground.git
+cd rick-and-morty-api-playground
 ```
 
 ### 2. Install Dependencies
