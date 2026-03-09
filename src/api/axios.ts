@@ -12,7 +12,7 @@ api.interceptors.request.use(async (config) => {
   const network = router.currentRoute.value.query.network;
 
   if (network === "yellow") {
-    await delay(1500);
+    await delay(2500);
   }
 
   if (network === "red") {
