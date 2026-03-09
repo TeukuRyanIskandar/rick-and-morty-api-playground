@@ -9,7 +9,10 @@
       <div class="flex h-16 items-center justify-between">
         <div class="shrink-0 flex items-center">
           <slot name="brand">
-            <span class="text-white font-bold text-lg sm:text-xl">
+            <span
+              class="text-white font-bold text-lg sm:text-xl cursor-pointer hover:text-green-400 transition-colors"
+              @click="resetApp"
+            >
               Rick & Morty
             </span>
           </slot>
@@ -67,7 +70,7 @@
 
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted } from "vue";
-import { useRoute } from "vue-router";
+import { useRoute, useRouter } from "vue-router";
 import NetworkThrottler from "./NetworkThrottler.vue";
 import SearchBar from "./SearchBar.vue";
 
@@ -76,6 +79,8 @@ defineEmits<{
 }>();
 
 const route = useRoute();
+const router = useRouter();
+
 const isMobileMenuOpen = ref(false);
 const isHidden = ref(false);
 let lastScroll = 0;
@@ -88,10 +93,10 @@ const handleScroll = () => {
 
 onMounted(() => window.addEventListener("scroll", handleScroll));
 onUnmounted(() => window.removeEventListener("scroll", handleScroll));
-</script>
 
-<style scoped>
-nav {
-  will-change: transform;
-}
-</style>
+const resetApp = () => {
+  router.replace({ query: {} }).then(() => {
+    window.location.reload();
+  });
+};
+</script>
